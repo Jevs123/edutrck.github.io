@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5" />
+    <title>EDUTRACK · Educational Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f0ebe2;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        .dashboard {
+            width: 100%;
+            max-width: 1400px;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 25px 60px -15px rgba(30, 50, 30, 0.18);
+            overflow: hidden;
+            position: relative;
+            min-height: 92vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* === LOGIN PAGE === */
+        .login-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 1.5rem 3.5rem;
+            background: white;
+            flex: 1;
+            min-height: 80vh;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 6px;
+        }
+
+        .logo-icon {
+            background: #2a5c3e;
+            color: #f5f2eb;
+            width: 68px;
+            height: 68px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.4rem;
+            box-shadow: 0 8px 0 #1a3f2a;
+        }
+
+        .logo-text {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: #1d3f2b;
+            letter-spacing: -1px;
+        }
+
+        .logo-text span {
+            background: #eae3d8;
+            padding: 0 16px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #1d3f2b;
+            margin-left: 4px;
+        }
+
+        .login-sub {
+            color: #3d5a44;
+            background: #f0ebe2;
+            padding: 0.4rem 2.2rem;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            margin-bottom: 2.2rem;
+            text-align: center;
+        }
+
+        .login-form {
+            background: #f9f6f0;
+            padding: 2.2rem 2.2rem 2.5rem;
+            border-radius: 40px;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+        }
+
+        .login-form h3 {
+            color: #1d3f2b;
+            font-weight: 700;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 0.5rem;
+        }
+
+        .role-tag {
+            background: #2a5c3e;
+            color: white;
+            font-size: 0.7rem;
+            padding: 0.2rem 1.4rem;
+            border-radius: 60px;
+            letter-spacing: 0.3px;
+            font-weight: 600;
+        }
+
+        .role-switch {
+            display: flex;
+            gap: 12px;
+            margin: 16px 0 8px;
+        }
+
+        .role-switch button {
+            background: transparent;
+            border: 2px solid #d6cfc2;
+            padding: 8px 24px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #3d5a44;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-size: 0.9rem;
+            font-family: inherit;
+        }
+
+        .role-switch button.active {
+            background: #2a5c3e;
+            color: white;
+            border-color: #2a5c3e;
+            box-shadow: 0 3px 0 #1a3f2a;
+        }
+
+        .role-switch button i {
+            margin-right: 6px;
+        }
+
+        .input-group {
+            margin: 1.2rem 0 0.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            color: #2c4b33;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .input-group input {
+            padding: 14px 20px;
+            border: 2px solid #d6cfc2;
+            border-radius: 60px;
+            background: white;
+            font-size: 1rem;
+            transition: 0.15s;
+            outline: none;
+            width: 100%;
+            font-family: inherit;
+        }
+
+        .input-group input:focus {
+            border-color: #2a5c3e;
+            box-shadow: 0 0 0 4px rgba(42, 92, 62, 0.08);
+        }
+
+        .login-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 1.8rem;
+        }
+
+        .btn-primary {
+            background: #2a5c3e;
+            border: none;
+            color: white;
+            font-weight: 700;
+            padding: 16px;
+            border-radius: 60px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.12s;
+            box-shadow: 0 4px 0 #1a3f2a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: inherit;
+        }
+
+        .btn-primary:hover {
+            background: #1f4a31;
+            transform: scale(0.98);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #2a5c3e;
+            color: #1d3f2b;
+            font-weight: 600;
+            padding: 14px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.1s;
+            font-family: inherit;
+        }
+
+        .btn-outline:hover {
+            background: #eae3d8;
+        }
+
+        /* === APP CONTAINER === */
+        .app-container {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            min-height: 85vh;
+        }
+
+        /* === TOPBAR === */
+        .topbar {
+            background: white;
+            padding: 16px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f0ebe2;
+            flex-wrap: wrap;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .topbar-left .brand-icon {
+            font-size: 1.8rem;
+            color: #2a5c3e;
+        }
+
+        .topbar-left h2 {
+            color: #1d3f2b;
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .topbar-left .school-badge {
+            background: #eae3d8;
+            padding: 0 18px;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #1d3f2b;
+            line-height: 30px;
+            letter-spacing: 0.3px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .topbar-right .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            color: #2a5c3e;
+            cursor: pointer;
+            transition: 0.1s;
+            padding: 6px;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .topbar-right .icon-btn:hover {
+            background: #f0ebe2;
+        }
+
+        .profile-badge {
+            background: #eae3d8;
+            padding: 6px 18px 6px 14px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: #1d3f2b;
+            font-size: 0.85rem;
+        }
+
+        .profile-badge i {
+            font-size: 1.2rem;
+            color: #2a5c3e;
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            color: #2a5c3e;
+            cursor: pointer;
+            padding: 4px;
+            order: -1; /* This pushes hamburger to the left */
+        }
+
+        /* === MAIN CONTENT === */
+        .main-content {
+            display: flex;
+            flex: 1;
+            background: #f9f6f0;
+            padding: 24px 28px;
+            gap: 28px;
+            flex-wrap: wrap;
+            min-height: 70vh;
+        }
+
+        /* === SIDEBAR === */
+        .sidebar {
+            flex: 0 0 240px;
+            min-width: 200px;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-card {
+            background: white;
+            padding: 20px 16px;
+            border-radius: 28px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            position: sticky;
+            top: 80px;
+        }
+
+        .sidebar-card h4 {
+            color: #2a5c3e;
+            font-weight: 700;
+            margin-bottom: 18px;
+            letter-spacing: -0.2px;
+            border-bottom: 2px solid #f0ebe2;
+            padding-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            margin: 4px 0;
+            border-radius: 60px;
+            color: #2c4b33;
+            font-weight: 600;
+            transition: all 0.12s;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .menu-item i {
+            width: 24px;
+            color: #2a5c3e;
+            font-size: 1.1rem;
+        }
+
+        .menu-item:hover {
+            background: #f0ebe2;
+        }
+
+        .menu-item.active {
+            background: #2a5c3e;
+            color: white;
+        }
+
+        .menu-item.active i {
+            color: white;
+        }
+
+        .menu-divider {
+            border-top: 2px solid #f0ebe2;
+            margin: 16px 0 12px;
+        }
+
+        /* === CONTENT PANEL === */
+        .content-panel {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 28px;
+            padding: 28px 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .content-header h3 {
+            color: #1d3f2b;
+            font-weight: 700;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .content-header .year-badge {
+            background: #f0ebe2;
+            padding: 4px 20px;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #1d3f2b;
+            letter-spacing: 0.5px;
+        }
+
+        /* === CARDS === */
+        .class-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+
+        .class-card {
+            background: #f9f6f0;
+            padding: 28px 12px;
+            border-radius: 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.15s;
+            border: 2px solid transparent;
+        }
+
+        .class-card:hover {
+            border-color: #2a5c3e;
+            background: #f0f5ed;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(42, 92, 62, 0.08);
+        }
+
+        .class-card i {
+            font-size: 2.4rem;
+            color: #2a5c3e;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .class-card span {
+            font-weight: 700;
+            color: #1d3f2b;
+            font-size: 0.95rem;
+        }
+
+        /* === ANNOUNCEMENT BANNER === */
+        .announcement-banner {
+            background: linear-gradient(135deg, #f0f5ed, #e8efe3);
+            border-radius: 20px;
+            padding: 18px 22px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+            border-left: 5px solid #2a5c3e;
+        }
+
+        .announcement-banner .item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: #1d3f2b;
+            font-size: 0.9rem;
+        }
+
+        .announcement-banner .item i {
+            color: #2a5c3e;
+            font-size: 1.1rem;
+        }
+
+        /* === BACK & PLUS === */
+        .back-sign {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 2px solid #f0ebe2;
+            color: #2a5c3e;
+            font-weight: 600;
+        }
+
+        .back-sign i {
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 50%;
+            transition: 0.1s;
+        }
+
+        .back-sign i:hover {
+            background: #f0ebe2;
+        }
+
+        .plus-icon {
+            margin-left: auto;
+            background: #2a5c3e;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.6rem;
+            cursor: pointer;
+            transition: 0.1s;
+            box-shadow: 0 3px 0 #1a3f2a;
+        }
+
+        .plus-icon:hover {
+            transform: scale(0.95);
+        }
+
+        /* === SUBJECT LIST === */
+        .subject-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .subject-item {
+            background: #f9f6f0;
+            padding: 16px 22px;
+            border-radius: 60px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            color: #1d3f2b;
+            border-left: 6px solid #2a5c3e;
+            cursor: pointer;
+            transition: 0.1s;
+            align-items: center;
+        }
+
+        .subject-item:hover {
+            background: #f0ebe2;
+        }
+
+        .badge-opt {
+            background: #d6cfc2;
+            padding: 0 18px;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #1d3f2b;
+            line-height: 28px;
+        }
+
+        .opt-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .opt-pill {
+            background: #f9f6f0;
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #1d3f2b;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: 0.1s;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .opt-pill:hover {
+            border-color: #2a5c3e;
+            background: white;
+        }
+
+        .opt-pill.teacher-action {
+            background: #2a5c3e;
+            color: white;
+        }
+
+        .opt-pill.teacher-action:hover {
+            background: #1f4a31;
+            border-color: #1f4a31;
+        }
+
+        /* === TEACHER SPECIFIC STYLES === */
+        .teacher-tools {
+            background: #f0f5ed;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 16px 0;
+            border: 2px dashed #2a5c3e;
+        }
+
+        .teacher-tools h5 {
+            color: #1d3f2b;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .teacher-tools .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .teacher-tools .tool-item {
+            background: white;
+            padding: 14px 18px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: 0.1s;
+            border: 1px solid #e0e8dc;
+        }
+
+        .teacher-tools .tool-item:hover {
+            border-color: #2a5c3e;
+            background: #f9f6f0;
+        }
+
+        .teacher-tools .tool-item i {
+            color: #2a5c3e;
+            margin-right: 8px;
+        }
+
+        /* === ACADEMIC PROGRESS (Student) === */
+        .progress-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .progress-card {
+            background: #f9f6f0;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .progress-card .grade {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #2a5c3e;
+        }
+
+        .progress-card .subject-name {
+            font-weight: 600;
+            color: #1d3f2b;
+            margin-top: 4px;
+        }
+
+        .progress-card .status {
+            font-size: 0.8rem;
+            color: #5f6b5f;
+            margin-top: 4px;
+        }
+
+        /* === TASK REMINDERS === */
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+            background: #f9f6f0;
+            border-radius: 16px;
+            border-left: 4px solid #2a5c3e;
+        }
+
+        .task-item .task-icon {
+            width: 40px;
+            height: 40px;
+            background: #eae3d8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2a5c3e;
+        }
+
+        .task-item .task-info {
+            flex: 1;
+        }
+
+        .task-item .task-info .task-title {
+            font-weight: 600;
+            color: #1d3f2b;
+        }
+
+        .task-item .task-info .task-due {
+            font-size: 0.8rem;
+            color: #5f6b5f;
+        }
+
+        .task-item .task-status {
+            padding: 4px 16px;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .task-status.pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .task-status.done {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        /* === SETTINGS OVERLAY === */
+        .settings-overlay {
+            display: none;
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 380px;
+            background: white;
+            height: 100%;
+            box-shadow: -12px 0 40px rgba(0, 0, 0, 0.05);
+            padding: 32px 28px;
+            border-radius: 32px 0 0 32px;
+            z-index: 30;
+            flex-direction: column;
+            gap: 8px;
+            overflow-y: auto;
+        }
+
+        .settings-overlay.open {
+            display: flex;
+        }
+
+        .settings-overlay .close-settings {
+            align-self: flex-end;
+            font-size: 1.6rem;
+            color: #2a5c3e;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px 8px;
+        }
+
+        .settings-overlay h3 {
+            color: #1d3f2b;
+            border-bottom: 2px solid #f0ebe2;
+            padding-bottom: 18px;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .settings-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px solid #f5f2eb;
+            color: #1d3f2b;
+            font-weight: 500;
+        }
+
+        .settings-item i {
+            width: 28px;
+            color: #2a5c3e;
+            font-size: 1.1rem;
+        }
+
+        .settings-item .profile-pic-placeholder {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #eae3d8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #2a5c3e;
+        }
+
+        /* === SIDEBAR OVERLAY === */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 15;
+        }
+
+        .sidebar-overlay.open {
+            display: block;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 992px) {
+            .sidebar {
+                flex: 0 0 200px;
+                min-width: 170px;
+            }
+            .main-content {
+                padding: 20px;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 8px;
+            }
+
+            .dashboard {
+                border-radius: 24px;
+                min-height: 96vh;
+            }
+
+            /* Sidebar slides from left */
+            .sidebar {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 280px;
+                height: 100%;
+                z-index: 20;
+                flex: none;
+                min-width: unset;
+                background: white;
+                box-shadow: 4px 0 30px rgba(0, 0, 0, 0.08);
+                padding: 20px;
+                overflow-y: auto;
+            }
+
+            .sidebar.open {
+                display: block;
+                animation: slideIn 0.25s ease;
+            }
+
+            @keyframes slideIn {
+                from {
+                    transform: translateX(-100%);
+                }
+                to {
+                    transform: translateX(0);
+                }
+            }
+
+            .sidebar-card {
+                box-shadow: none;
+                padding: 0;
+                position: static;
+            }
+
+            /* Hamburger visible on mobile - positioned on LEFT */
+            .hamburger {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                order: -1; /* Pushes to the far left */
+            }
+
+            .topbar {
+                padding: 14px 18px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .topbar-left {
+                flex: 1;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .topbar-left .school-badge {
+                display: none;
+            }
+
+            .topbar-left h2 {
+                font-size: 1.3rem;
+            }
+
+            .topbar-right {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .main-content {
+                padding: 16px;
+                flex-direction: column;
+            }
+
+            .content-panel {
+                padding: 20px;
+                min-width: unset;
+            }
+
+            .content-header h3 {
+                font-size: 1.2rem;
+            }
+
+            .class-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+
+            .settings-overlay {
+                width: 100%;
+                border-radius: 0;
+                padding: 24px 20px;
+            }
+
+            .login-form {
+                padding: 1.5rem;
+            }
+
+            .logo-text {
+                font-size: 2rem;
+            }
+
+            .logo-icon {
+                width: 56px;
+                height: 56px;
+                font-size: 2rem;
+            }
+
+            .profile-badge span {
+                display: none;
+            }
+
+            .profile-badge {
+                padding: 6px 12px;
+            }
+
+            .announcement-banner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .teacher-tools .tool-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .progress-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .class-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .class-card {
+                padding: 20px 8px;
+            }
+
+            .class-card i {
+                font-size: 2rem;
+            }
+
+            .content-panel {
+                padding: 16px;
+            }
+
+            .topbar-right .icon-btn {
+                width: 34px;
+                height: 34px;
+                font-size: 1.1rem;
+            }
+
+            .role-switch button {
+                padding: 6px 16px;
+                font-size: 0.8rem;
+            }
+
+            .login-form h3 {
+                font-size: 1.2rem;
+            }
+
+            .opt-pill {
+                padding: 8px 16px;
+                font-size: 0.8rem;
+            }
+
+            .progress-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .class-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .topbar-left h2 {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard" id="dashboard">
+
+        <!-- ===== LOGIN PAGE ===== -->
+        <div class="login-page" id="loginPage">
+            <div class="logo-area">
+                <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+                <div class="logo-text">EDU<span>TRACK</span></div>
+            </div>
+            <div class="login-sub"><i class="fas fa-calendar-alt"></i> Baungon National High School · S.Y 2026-2027</div>
+
+            <div class="login-form">
+                <h3>
+                    <i class="fas fa-user-graduate"></i> Log in
+                    <span class="role-tag" id="roleTag">Student</span>
+                </h3>
+                <div class="role-switch">
+                    <button id="roleStudentBtn" class="active"><i class="fas fa-user"></i> Student</button>
+                    <button id="roleTeacherBtn"><i class="fas fa-chalkboard-teacher"></i> Teacher</button>
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-id-card"></i> LRN / ID</label>
+                    <input type="text" placeholder="Enter your LRN" value="2025-1001" />
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" placeholder="Enter password" value="edutrack123" />
+                </div>
+                <div class="login-actions">
+                    <button class="btn-primary" id="loginBtn"><i class="fas fa-sign-in-alt"></i> Enter Dashboard</button>
+                    <button class="btn-outline"><i class="fas fa-info-circle"></i> Forgot LRN?</button>
+                </div>
+                <div style="margin-top: 18px; font-size:0.75rem; color:#7a8a7a; text-align:center;">Demo: click 'Enter Dashboard'</div>
+            </div>
+        </div>
+
+        <!-- ===== APP CONTAINER ===== -->
+        <div class="app-container" id="appContainer">
+
+            <!-- TOPBAR -->
+            <div class="topbar">
+                <!-- Hamburger on LEFT side -->
+                <button class="hamburger" id="hamburgerBtn" title="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div class="topbar-left">
+                    <i class="fas fa-graduation-cap brand-icon"></i>
+                    <h2>EDUTRACK</h2>
+                    <span class="school-badge">BNHS · STEM 12-AMECA</span>
+                </div>
+
+                <div class="topbar-right">
+                    <button class="icon-btn" title="Notifications"><i class="fas fa-bell"></i></button>
+                    <div class="profile-badge" id="profileBadge">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userRoleDisplay">Student</span>
+                    </div>
+                    <button class="icon-btn" id="settingsGear" title="Settings"><i class="fas fa-cog"></i></button>
+                </div>
+            </div>
+
+            <!-- MAIN CONTENT -->
+            <div class="main-content">
+
+                <!-- SIDEBAR -->
+                <div class="sidebar" id="sidebar">
+                    <div class="sidebar-card">
+                        <h4><i class="fas fa-th-list"></i> Menu</h4>
+                        <div class="menu-item active" id="homeMenu"><i class="fas fa-home"></i> Home</div>
+                        <div class="menu-item" id="classroomMenu"><i class="fas fa-chalkboard-teacher"></i> Classroom</div>
+                        <div class="menu-item" id="remindersMenu"><i class="fas fa-calendar-check"></i> Reminders</div>
+                        <div class="menu-item" id="assignmentsMenu"><i class="fas fa-file-alt"></i> Assignments</div>
+                        <div class="menu-divider"></div>
+                        <div class="menu-item" id="settingsMenuItem"><i class="fas fa-cog"></i> Settings</div>
+                        <div class="menu-item" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Log out</div>
+                    </div>
+                </div>
+
+                <!-- SIDEBAR OVERLAY -->
+                <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+                <!-- CONTENT PANEL -->
+                <div class="content-panel" id="contentPanel">
+                    <div class="content-header">
+                        <h3 id="panelTitle"><i class="fas fa-home"></i> Dashboard</h3>
+                        <span class="year-badge">S.Y 2026-2027</span>
+                    </div>
+
+                    <div id="dynamicContent" style="flex:1;">
+                        <!-- Home default -->
+                        <div class="class-grid" id="classGrid">
+                            <div class="class-card" data-class="grade12"><i class="fas fa-users"></i><span>Grade 12</span></div>
+                            <div class="class-card" data-class="stem"><i class="fas fa-flask"></i><span>STEM</span></div>
+                            <div class="class-card" data-class="amaca"><i class="fas fa-star"></i><span>AMECA</span></div>
+                            <div class="class-card" data-class="subjects"><i class="fas fa-book-open"></i><span>Subjects</span></div>
+                        </div>
+
+                        <div class="announcement-banner">
+                            <span class="item"><i class="fas fa-clock"></i> Upcoming: General Physics PT · Due 2026-07-05</span>
+                            <span class="item"><i class="fas fa-bullhorn"></i> Announcement: Practical Research 2 Defense</span>
+                        </div>
+
+                        <!-- Teacher Tools (visible only for teacher role) -->
+                        <div id="teacherTools" class="teacher-tools" style="display:none;">
+                            <h5><i class="fas fa-chalkboard-teacher"></i> Teacher Tools</h5>
+                            <div class="tool-grid">
+                                <div class="tool-item" id="postPPT"><i class="fas fa-file-powerpoint"></i> Post PPT</div>
+                                <div class="tool-item" id="postAnnouncement"><i class="fas fa-bullhorn"></i> Post Announcement</div>
+                                <div class="tool-item" id="createAssignment"><i class="fas fa-tasks"></i> Create Assignment</div>
+                                <div class="tool-item" id="academicRecorder"><i class="fas fa-book"></i> Academic Recorder</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Back & Plus -->
+                    <div class="back-sign" id="backSign">
+                        <i class="fas fa-arrow-left" id="backButton"></i>
+                        <span id="backLabel">Back</span>
+                        <div class="plus-icon">+</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SETTINGS OVERLAY ===== -->
+        <div class="settings-overlay" id="settingsOverlay">
+            <button class="close-settings" id="closeSettings"><i class="fas fa-times"></i></button>
+            <h3><i class="fas fa-sliders-h"></i> Settings</h3>
+            
+            <!-- About Section -->
+            <div style="font-weight:700; color:#1d3f2b; margin-top:8px;">About</div>
+            <div class="settings-item"><i class="fas fa-info-circle"></i> STEM 12-AMECA, S.Y 2026-2027</div>
+            <div class="settings-item"><i class="fas fa-school"></i> School · Baungon National High School</div>
+            <div class="settings-item"><i class="fas fa-user-tie"></i> Principal · DR. RHONE IAN B. ANTONINO</div>
+            <div class="settings-item"><i class="fas fa-chalkboard-teacher"></i> Adviser · Mr. John Niño Mahilac</div>
+            <div class="settings-item"><i class="fas fa-code"></i> Developer · EDUTRACK Team</div>
+            
+            <div style="border-top:2px solid #f0ebe2; margin:12px 0;"></div>
+            
+            <!-- Profile Section -->
+            <div style="font-weight:700; color:#1d3f2b;">Profile</div>
+            <div class="settings-item">
+                <div class="profile-pic-placeholder"><i class="fas fa-user"></i></div>
+                <span id="profileName">J. Martinez</span>
+            </div>
+            <div class="settings-item"><i class="fas fa-id-card"></i> LRN · 2025-1001</div>
+            <div class="settings-item" id="changePasswordBtn" style="cursor:pointer;">
+                <i class="fas fa-key"></i> Change Password
+            </div>
+            
+            <div style="border-top:2px solid #f0ebe2; margin:12px 0;"></div>
+            
+            <div style="margin-top: 8px;">
+                <button class="btn-outline" style="width:100%;" id="logoutFromSettings">
+                    <i class="fas fa-sign-out-alt"></i> Log out
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // === DOM REFS ===
+            const loginPage = document.getElementById('loginPage');
+            const appContainer = document.getElementById('appContainer');
+            const loginBtn = document.getElementById('loginBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const logoutFromSettings = document.getElementById('logoutFromSettings');
+            const settingsGear = document.getElementById('settingsGear');
+            const settingsOverlay = document.getElementById('settingsOverlay');
+            const closeSettings = document.getElementById('closeSettings');
+            const settingsMenuItem = document.getElementById('settingsMenuItem');
+            const hamburgerBtn = document.getElementById('hamburgerBtn');
+            const sidebar = document.getElementById('sidebar');
+            const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+            const roleStudentBtn = document.getElementById('roleStudentBtn');
+            const roleTeacherBtn = document.getElementById('roleTeacherBtn');
+            const roleTag = document.getElementById('roleTag');
+            const userRoleDisplay = document.getElementById('userRoleDisplay');
+            const profileName = document.getElementById('profileName');
+
+            const dynamicContent = document.getElementById('dynamicContent');
+            const panelTitle = document.getElementById('panelTitle');
+            const backButton = document.getElementById('backButton');
+            const backLabel = document.getElementById('backLabel');
+            const homeMenu = document.getElementById('homeMenu');
+            const classroomMenu = document.getElementById('classroomMenu');
+            const remindersMenu = document.getElementById('remindersMenu');
+            const assignmentsMenu = document.getElementById('assignmentsMenu');
+            const teacherTools = document.getElementById('teacherTools');
+
+            let currentRole = 'Student';
+            let currentView = 'home';
+
+            const subjects = [
+                'General Physics 1',
+                'Personal Development',
+                'Understanding Culture, Social and Political Science',
+                'General Biology',
+                'Practical Research 2'
+            ];
+
+            // === SIDEBAR TOGGLE ===
+            function toggleSidebar() {
+                sidebar.classList.toggle('open');
+                sidebarOverlay.classList.toggle('open');
+            }
+
+            function closeSidebar() {
+                sidebar.classList.remove('open');
+                sidebarOverlay.classList.remove('open');
+            }
+
+            hamburgerBtn.addEventListener('click', toggleSidebar);
+            sidebarOverlay.addEventListener('click', closeSidebar);
+
+            // === ROLE MANAGEMENT ===
+            function setRole(role) {
+                currentRole = role;
+                roleTag.textContent = role;
+                userRoleDisplay.textContent = role;
+                
+                if (role === 'Teacher') {
+                    teacherTools.style.display = 'block';
+                    profileName.textContent = 'Mr. John Niño Mahilac (Adviser)';
+                    roleTeacherBtn.classList.add('active');
+                    roleStudentBtn.classList.remove('active');
+                } else {
+                    teacherTools.style.display = 'none';
+                    profileName.textContent = 'M. Reyes (Student)';
+                    roleStudentBtn.classList.add('active');
+                    roleTeacherBtn.classList.remove('active');
+                }
+                goHome();
+                closeSidebar();
+            }
+
+            // === NAVIGATION ===
+            function goHome() {
+                currentView = 'home';
+                panelTitle.innerHTML = `<i class="fas fa-home"></i> Dashboard`;
+                
+                let teacherToolsHTML = currentRole === 'Teacher' ? `
+                    <div class="teacher-tools">
+                        <h5><i class="fas fa-chalkboard-teacher"></i> Teacher Tools</h5>
+                        <div class="tool-grid">
+                            <div class="tool-item" id="postPPT"><i class="fas fa-file-powerpoint"></i> Post PPT</div>
+                            <div class="tool-item" id="postAnnouncement"><i class="fas fa-bullhorn"></i> Post Announcement</div>
+                            <div class="tool-item" id="createAssignment"><i class="fas fa-tasks"></i> Create Assignment</div>
+                            <div class="tool-item" id="academicRecorder"><i class="fas fa-book"></i> Academic Recorder</div>
+                        </div>
+                    </div>
+                ` : '';
+
+                dynamicContent.innerHTML = `
+                    <div class="class-grid" id="classGrid">
+                        <div class="class-card" data-class="grade12"><i class="fas fa-users"></i><span>Grade 12</span></div>
+                        <div class="class-card" data-class="stem"><i class="fas fa-flask"></i><span>STEM</span></div>
+                        <div class="class-card" data-class="amaca"><i class="fas fa-star"></i><span>AMECA</span></div>
+                        <div class="class-card" data-class="subjects"><i class="fas fa-book-open"></i><span>Subjects</span></div>
+                    </div>
+                    <div class="announcement-banner">
+                        <span class="item"><i class="fas fa-clock"></i> Upcoming: General Physics PT · Due 2026-07-05</span>
+                        <span class="item"><i class="fas fa-bullhorn"></i> Announcement: Practical Research 2 Defense</span>
+                    </div>
+                    ${teacherToolsHTML}
+                `;
+
+                document.querySelectorAll('.class-card').forEach(card => {
+                    card.addEventListener('click', function() {
+                        const cls = this.dataset.class;
+                        if (cls === 'subjects') showSubjects();
+                        else showClassroom(cls);
+                        closeSidebar();
+                    });
+                });
+
+                if (currentRole === 'Teacher') {
+                    document.getElementById('postPPT')?.addEventListener('click', () => showPostPPT());
+                    document.getElementById('postAnnouncement')?.addEventListener('click', () => showPostAnnouncement());
+                    document.getElementById('createAssignment')?.addEventListener('click', () => showCreateAssignment());
+                    document.getElementById('academicRecorder')?.addEventListener('click', () => showAcademicRecorder());
+                }
+
+                document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+                homeMenu.classList.add('active');
+                backLabel.textContent = 'Back';
+                closeSidebar();
+            }
+
+            function showClassroom(className) {
+                currentView = 'classroom';
+                panelTitle.innerHTML = `<i class="fas fa-chalkboard-teacher"></i> Classroom · ${className}`;
+                
+                let subjectPills = subjects.map(sub => 
+                    `<span class="opt-pill" data-subject="${sub.replace(/\s/g, '')}">${sub}</span>`
+                ).join('');
+
+                let teacherOptions = currentRole === 'Teacher' ? `
+                    <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+                        <span class="opt-pill teacher-action" id="postPPTClass"><i class="fas fa-file-powerpoint"></i> Post PPT</span>
+                        <span class="opt-pill teacher-action" id="postAnnounceClass"><i class="fas fa-bullhorn"></i> Announcement</span>
+                    </div>
+                ` : '';
+
+                dynamicContent.innerHTML = `
+                    <div style="background:#f9f6f0; border-radius:24px; padding:20px;">
+                        <h4 style="color:#1d3f2b; margin-bottom:12px;">Grade & Section: STEM 12-AMECA</h4>
+                        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+                            ${subjectPills}
+                        </div>
+                        <div class="opt-row">
+                            <span class="opt-pill" data-action="attendance"><i class="fas fa-check"></i> Attendance</span>
+                            <span class="opt-pill" data-action="pt"><i class="fas fa-pencil-alt"></i> PT</span>
+                            <span class="opt-pill" data-action="assignment"><i class="fas fa-tasks"></i> Assignment</span>
+                            ${currentRole === 'Teacher' ? `<span class="opt-pill" data-action="academic"><i class="fas fa-book"></i> Academic Recorder</span>` : ''}
+                        </div>
+                        <div style="margin-top:16px; background:white; border-radius:20px; padding:16px;">
+                            <p><i class="fas fa-calendar-alt"></i> Deadlines: General Physics PT (July 5) · Practical Research 2 (July 10)</p>
+                            <p><i class="fas fa-file-powerpoint"></i> PPT posted: Research Methods in Practical Research 2</p>
+                        </div>
+                        ${teacherOptions}
+                    </div>
+                `;
+
+                document.querySelectorAll('.opt-pill').forEach(pill => {
+                    pill.addEventListener('click', function() {
+                        const action = this.dataset.action;
+                        const subject = this.dataset.subject;
+                        if (action === 'pt') showPT();
+                        else if (action === 'assignment') showAssignment();
+                        else if (action === 'attendance') showAttendance();
+                        else if (action === 'academic') showAcademicRecorder();
+                        else if (subject) showSubjectDetail(subject);
+                        closeSidebar();
+                    });
+                });
+
+                document.getElementById('postPPTClass')?.addEventListener('click', () => showPostPPT());
+                document.getElementById('postAnnounceClass')?.addEventListener('click', () => showPostAnnouncement());
+
+                document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+                classroomMenu.classList.add('active');
+                backLabel.textContent = 'Back';
+                closeSidebar();
+            }
+
+            function showSubjects() {
+                currentView = 'subjects';
+                panelTitle.innerHTML = `<i class="fas fa-book-open"></i> Subjects`;
+                
+                let subjectItems = subjects.map(sub => `
+                    <div class="subject-item" data-subject="${sub.replace(/\s/g, '')}">
+                        <span>${sub}</span>
+                        <span class="badge-opt">PT · Due 07/05</span>
+                    </div>
+                `).join('');
+
+                dynamicContent.innerHTML = `
+                    <div class="subject-list">
+                        ${subjectItems}
+                    </div>
+                    <div style="margin-top:20px; display:flex; flex-wrap:wrap; gap:12px;">
+                        <span class="opt-pill" id="viewClassRecord"><i class="fas fa-list"></i> Class Record</span>
+                        <span class="opt-pill" id="viewAcademicRecord"><i class="fas fa-chart-line"></i> Academic Record</span>
+                        <span class="opt-pill" id="viewTotalGrade"><i class="fas fa-calculator"></i> Total Grade</span>
+                        ${currentRole === 'Teacher' ? `<span class="opt-pill teacher-action" id="viewAcademicRecorder"><i class="fas fa-book"></i> Academic Recorder</span>` : ''}
+                    </div>
+                `;
+
+                document.querySelectorAll('.subject-item').forEach(item => {
+                    item.addEventListener('click', function() {
+                        showSubjectDetail(this.dataset.subject);
+                        closeSidebar();
+                    });
+                });
+
+                document.getElementById('viewClassRecord')?.addEventListener('click', () => showClassRecord());
+                document.getElementById('viewAcademicRecord')?.addEventListener('click', () => showAcademicRecord());
+                document.getElementById('viewTotalGrade')?.addEventListener('click', () => showTotalGrade());
+                document.getElementById('viewAcademicRecorder')?.addEventListener('click', () => showAcademicRecorder());
+
+                backLabel.textContent = 'Back';
+                closeSidebar();
+            }
+
+            function showSubjectDetail(subject) {
+                currentView = 'detail';
+                const displaySubject = subject.replace(/([A-Z])/g, ' $1').trim() || subject;
+                panelTitle.innerHTML = `<i class="fas fa-book"></i> ${displaySubject}`;
+                
+                dynamicContent.innerHTML = `
+                    <div style="background:#f9f6f0; border-radius:24px; padding:24px;">
+                        <h4 style="margin-bottom:12px;">${displaySubject} · Class Record</h4>
+                        <div style="display:flex; gap:12px; flex-wrap:wrap; margin:12px 0;">
+                            <span class="opt-pill"><i class="fas fa-user-check"></i> Attendance</span>
+                            <span class="opt-pill"><i class="fas fa-pencil-alt"></i> PT</span>
+                            <span class="opt-pill"><i class="fas fa-tasks"></i> Assignment</span>
+                            ${currentRole === 'Teacher' ? `<span class="opt-pill teacher-action"><i class="fas fa-edit"></i> Edit Grades</span>` : ''}
+                        </div>
+                        <p><i class="fas fa-calendar"></i> Due Dates: PT July 5, Assignment July 7</p>
+                        <p><i class="fas fa-flag"></i> Performance Task: Research proposal</p>
+                        ${currentRole === 'Student' ? `
+                            <div style="margin-top:12px; background:white; border-radius:16px; padding:16px;">
+                                <h5>📊 Your Academic Progress</h5>
+                                <p>Current Grade: 88%</p>
+                                <p>Status: <span style="color:#2a5c3e; font-weight:600;">On Track</span></p>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+                backLabel.textContent = 'Back';
+                closeSidebar();
+            }
+
+            // === TEACHER FUNCTIONS ===
+            function showPostPPT() {
+                panelTitle.innerHTML = `<i class="fas fa-file-powerpoint"></i> Post PPT`;
+                dynamicContent.innerHTML = `
+                    <div style="background:#f9f6f0; border-radius:24px; padding:24px;">
+                        <h4 style="margin-bottom:16px;">📤 Upload PowerPoint Presentation</h4>
+                        <div style="border:2px dashed #d6cfc2; border-radius:20px; padding:40px; text-align:center; background:white;">
+                            <i class="fas fa-cloud-upload-alt" style="font-size:3rem; color:#2a5c3e;"></i>
+                            <p style="margin:12px 0; color:#1d3f2b; font-weight:500;">Drag & drop your PPT file here</p>
+                            <p style="color:#7a8a7a; font-size:0.9rem;">or click to browse</p>
+                            <button class="btn-outline" style="margin-top:12px;"><i class="fas fa-folder-open"></i> Select File</button>
+                        </div>
+                        <div style="margin-top:16px; display:flex; gap:12px; flex-wrap:wrap;">
+                            <input type="text" placeholder="PPT Title" style="flex:1; padding:12px 18px; border:2px solid #d6cfc2; border-radius:60px; font-family:inherit;">
+                            <select style="padding:12px 18px; border:2px solid #d6cfc2; border-radius:60px; font-family:inherit; background:white;">
+                                <option>Select Subject</option>
+                                ${subjects.map(s => `<option>${s}</option>`).join('')}
+                            </select>
+                            <button class="btn-primary" style="padding:12px 32px;"><i class="fas fa-upload"></i> Post</button>
+                        </div>
+                        <div style="margin-top:12px; background:white; border-radius:16px; padding:12px;">
+                            <p><i class="fas fa-history"></i> Recent PPTs: Research Methods (June 25), Physics Review (June 20)</p>
+                        </div>
+                    </div>
+                `;
+                backLabel.textContent = 'Back';
+            }
+
+            function showPostAnnouncement() {
+                panelTitle.innerHTML = `<i class="fas fa-bullhorn"></i> Post Announcement`;
+                dynamicContent.innerHTML = `
+                    <div style="background:#f9f6f0; border-radius:24px; padding:24px;">
+                        <h4 style="margin-bottom:16px;">📢 Create Announcement</h4>
+                        <div style="display:flex; flex-direction:column; gap:12px;">
+                            <input type="text" placeholder="Announcement Title" style="padding:12px 18px; border:2px solid #d6cfc2; border-radius:60px; font-family:inherit;">
+                            <textarea placeholder="Announcement Details..." rows="4" style="padding:12px 18px; border:2px solid #d6cfc2; border-radius:20px; font-family:inherit; resize:vertical;"></textarea>
+                            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                                <select style="padding:12px 18px; border:2px solid #d6cfc2; border-radius:60px; font-family:inherit; background:white;">
+                                    <option>All Students</option>
+                                    <option>STEM 12-AMECA</option>
+                                    <option>Grade 12</option>
+                                </select>
+                                <button class="btn-primary" style="padding:12px 32px;"><i class="fas fa-paper-plane"></i> Post</button>
+                            </div>
+                        </div>
+                        <div style="margin-top:12px; background:white; border-radius:16px; padding:12px;">
+                            <p><i class="fas fa-history"></i> Recent: Practical Research 2 Defense (June 28), Exam schedule (June 25)</p>
+                        </div>
+                    </div>
+                `;
+                backLabel.textContent = 'Back';
+            }
+
+            function showCreateAssignment() {
+                panelTitle.innerHTML = `<i class="fas fa-tasks"></i> Create Assignment`;
+                dynamicContent.innerHTML = `
+                    <div style="background:#f9f6f0; border-radius:24px; padding:24px;">
+                        <h4 style="margin-bottom:16px;">📝 New Assignment</h4>
+                        <div style="display:flex; flex-direction:column; gap:12px;">
+                            <input type="text" placeholder="Assignment Title" style="padding:12px 18px; border:2px solid #d6cfc2; border-radius:60px; font-family:inherit;">
+                            <textarea placeholder="Description..." rows="3" style="padding:12px 18px; border:2px solid #d6cfc2; border-radius:20px; font-family:inherit; resize:vertical;"></textarea>
+                            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                                <input type="date" style="padding:12px 18px; border:2px solid #d6cfc2; border-radius:60px; font-family:inherit;">
+                                <select style="padding:12px 18px; border:2px solid #d6cfc2; border-radius:60px; font-family:inherit; background:white;">
+                                    ${subjects.map(s => `<option>${s}</option>`).join('')}
+                                </select>
+                                <button class="btn-primary" style="padding:12px 32px;"><i class="fas fa-plus"></i> Create</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                backLabel.textContent = 'Back';
+            }
+
+            function showAcademicRecorder() {
+                panelTitle.innerHTML = `<i class="fas fa-book"></i> Academic Recorder`;
+                dynamicContent.innerHTML = `
+                    <div style="background:#f9f6f0; border-radius:24px; padding:24px;">
+                        <h4 style="margin-bottom:16px;">📚 Academic Recorder</h4>
+                        <div style="display:flex; flex-direction:column; gap:12px;">
+                            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                                <select style="padding:12px 18px; border:2px solid #d6cfc2; border-radius:60px; font-family:inherit; background:white; flex:1;">
+                                    <option>Select Student</option>
+                                    <option>Juan Dela Cruz</option>
+                                    <option>Maria Santos</option>
+                                    <option>Pedro Reyes</option>
+                                    <option>Ana Martinez</option>
+                                </select>
+                                <select style="padding:12px 18px; border:2px solid #d6cfc2; border-radius:60px; font-family:inherit; background:white; flex:1;">
+                                    <option>Select Subject</option>
+                                    ${subjects.map(s => `<option>${s}</option>`).join('')}
+                                </select>
+                            </div>
+                            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                                <input type="number" placeholder="Grade" style="padding:12px 18px; border:2px solid #d6cfc2; border-radius:60px; font-family:inherit; width:100px;">
+                                <input type="text" placeholder="Remarks" style="flex:1; padding:12px 18px; border:2px solid #d6cfc2; border-radius:60px; font-family:inherit;">
+                                <button class="btn-primary" style="padding:12px 32px;"><i class="fas fa-save"></i> Save</button>
+                            </div>
+                        </div>
+                        <div style="margin-top:16px; background:white; border-radius:16px; padding:16px;">
+                            <h5>Recent Records</h5>
+                            <p>Juan Dela Cruz · General Physics 1 · 85% (June 27)</p>
+                            <p>Maria Santos · General Biology · 90% (June 27)</p>
+                            <p>Pedro Reyes · Practical Research 2 · 78% (June 26)</p>
+                        </div>
+                    </div>
+                `;
+                backLabel.textContent = 'Back';
+            }
+
+            // === STUDENT FUNCTIONS ===
+            function showPT() {
+                panelTitle.innerHTML = `<i class="fas fa-pencil-alt"></i> Performance Task`;
+                dynamicContent.innerHTML = `
+                    <div style="background:#f9f6f0; border-radius:24px; padding:24px;">
+                        <h4>PT: General Physics Problem Set</h4>
+                        <p><i class="fas fa-calendar-alt"></i> Due: July 5, 2026</p>
+                        <p><i class="fas fa-file"></i> Assignment: Solve 10 physics problems</p>
+                        <div style="margin-top:12px; display:flex; gap:12px; flex-wrap:wrap;">
+                            <span class="opt-pill"><i class="fas fa-download"></i> Download</span>
+                            <span class="opt-pill"><i class="fas fa-upload"></i> Submit</span>
+                        </div>
+                        ${currentRole === 'Student' ? `
+                            <div style="margin-top:12px; background:white; border-radius:16px; padding:12px;">
+                                <p><i class="fas fa-check-circle" style="color:#2a5c3e;"></i> Your submission: Pending</p>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+                backLabel.textContent = 'Back';
+            }
+
+            function showAssignment() {
+                panelTitle.innerHTML = `<i class="fas fa-tasks"></i> Assignment`;
+                dynamicContent.innerHTML = `
+                    <div style="background:#f9f6f0; border-radius:24px; padding:24px;">
+                        <h4>Assignment: Practical Research 2 Outline</h4>
+                        <p>Due: July 7, 2026</p>
+                        <p><i class="fas fa-check-circle"></i> Status: ${currentRole === 'Student' ? 'Pending' : 'Grading in progress'}</p>
+                        ${currentRole === 'Student' ? `
+                            <div style="margin-top:12px; background:white; border-radius:16px; padding:12px;">
+                                <p><i class="fas fa-clock"></i> Time remaining: 2 days 4 hours</p>
+                            </div>
+                        ` : `
+                            <div style="margin-top:12px; display:flex; gap:12px; flex-wrap:wrap;">
+                                <button class="btn-outline"><i class="fas fa-edit"></i> Grade Submissions</button>
+                            </div>
+                        `}
+                    </div>
+                `;
+                backLabel.textContent = 'Back';
+            }
+
+            function showAttendance() {
+                panelTitle.innerHTML = `<i class="fas fa-user-check"></i> Attendance`;
+                dynamicContent.innerHTML = `
+                    <div style="background:#f9f6f0; border-radius:24px; padding:24px;">
+                        <p>✅ Present: 24/30</p>
+                        <p>📅 Last meeting: June 27, 2026</p>
+                        ${currentRole === 'Teacher' ? `
+                            <div style="margin-top:12px; display:flex; gap:12px; flex-wrap:wrap;">
+                                <button class="btn-outline"><i class="fas fa-check"></i> Mark Attendance</button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+                backLabel.textContent = 'Back';
+            }
+
+            function showClassRecord() {
+                panelTitle.innerHTML = `<i class="fas fa-list"></i> Class Record`;
+                dynamicContent.innerHTML = `
+                    <div style="background:#f9f6f0; border-radius:24px; padding:24px;">
+                        <p><i class="fas fa-users"></i> Class: STEM 12-AMECA</p>
+                        <p>📊 Average: 88.5%</p>
+                        <p>📅 Record updated: 2026-06-27</p>
+                        <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px;">
+                            ${subjects.map(s => `<span class="opt-pill" style="font-size:0.75rem;">${s}</span>`).join('')}
+                        </div>
+                        ${currentRole === 'Teacher' ? `
+                            <div style="margin-top:12px; display:flex; gap:12px; flex-wrap:wrap;">
+                                <button class="btn-outline"><i class="fas fa-edit"></i> Update Records</button>
+                                <button class="btn-outline"><i class="fas fa-download"></i> Export</button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }
+
+            function showAcademicRecord() {
+                panelTitle.innerHTML = `<i class="fas fa-chart-line"></i> Academic Record`;
+                dynamicContent.innerHTML = `
+                    <div style="background:#f9f6f0; border-radius:24px; padding:24px;">
+                        <p>📈 1st Quarter: 86%</p>
+                        <p>📈 2nd Quarter: 90%</p>
+                        <p>📅 Date: 2026-06-27</p>
+                        ${currentRole === 'Student' ? `
+                            <div style="margin-top:12px; background:white; border-radius:16px; padding:12px;">
+                                <h5>📊 Your Progress</h5>
+                                <p>Overall Grade: 88%</p>
+                                <p>Status: <span style="color:#2a5c3e; font-weight:600;">Good Standing</span></p>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }
+
+            function showTotalGrade() {
+                panelTitle.innerHTML = `<i class="fas fa-calculator"></i> Total Grade`;
+                dynamicContent.innerHTML = `
+                    <div style="background:#f9f6f0; border-radius:24px; padding:24px;">
+                        <h4 style="margin-bottom:8px;">General Average: 88.2%</h4>
+                        ${subjects.map(s => `<p>${s}: ${Math.floor(80 + Math.random() * 15)}%</p>`).join('')}
+                        ${currentRole === 'Student' ? `
+                            <div style="margin-top:12px; background:white; border-radius:16px; padding:12px;">
+                                <p><i class="fas fa-star" style="color:#fbbf24;"></i> You're doing great! Keep it up!</p>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }
+
+            function showReminders() {
+                panelTitle.innerHTML = `<i class="fas fa-calendar-check"></i> Task Reminders`;
+                dynamicContent.innerHTML = `
+                    <div style="background:#f9f6f0; border-radius:24px; padding:24px;">
+                        <h4 style="margin-bottom:16px;">📋 Your Tasks</h4>
+                        <div class="task-list">
+                            <div class="task-item">
+                                <div class="task-icon"><i class="fas fa-pencil-alt"></i></div>
+                                <div class="task-info">
+                                    <div class="task-title">General Physics PT Submission</div>
+                                    <div class="task-due">Due: July 5, 2026</div>
+                                </div>
+                                <span class="task-status pending">Pending</span>
+                            </div>
+                            <div class="task-item">
+                                <div class="task-icon"><i class="fas fa-file-alt"></i></div>
+                                <div class="task-info">
+                                    <div class="task-title">Practical Research 2 Outline</div>
+                                    <div class="task-due">Due: July 7, 2026</div>
+                                </div>
+                                <span class="task-status pending">Pending</span>
+                            </div>
+                            <div class="task-item">
+                                <div class="task-icon"><i class="fas fa-flask"></i></div>
+                                <div class="task-info">
+                                    <div class="task-title">General Biology Lab Report</div>
+                                    <div class="task-due">Due: July 10, 2026</div>
+                                </div>
+                                <span class="task-status pending">Pending</span>
+                            </div>
+                            <div class="task-item">
+                                <div class="task-icon"><i class="fas fa-check"></i></div>
+                                <div class="task-info">
+                                    <div class="task-title">Personal Development Essay</div>
+                                    <div class="task-due">Completed: June 25, 2026</div>
+                                </div>
+                                <span class="task-status done">Done</span>
+                            </div>
+                        </div>
+                        ${currentRole === 'Teacher' ? `
+                            <div style="margin-top:16px; display:flex; gap:12px; flex-wrap:wrap;">
+                                <button class="btn-outline"><i class="fas fa-plus"></i> Add Reminder</button>
+                                <button class="btn-outline"><i class="fas fa-bell"></i> Set Deadline</button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+                backLabel.textContent = 'Back';
+            }
+
+            function showAssignments() {
+                panelTitle.innerHTML = `<i class="fas fa-file-alt"></i> All Assignments`;
+                dynamicContent.innerHTML = `
+                    <div style="background:#f9f6f0; border-radius:24px; padding:24px;">
+                        <h4 style="margin-bottom:16px;">📚 Assignments</h4>
+                        <div class="task-list">
+                            <div class="task-item">
+                                <div class="task-icon"><i class="fas fa-pencil-alt"></i></div>
+                                <div class="task-info">
+                                    <div class="task-title">General Physics Problem Set</div>
+                                    <div class="task-due">Due: July 5 · Subject: General Physics 1</div>
+                                </div>
+                                <span class="task-status pending">Open</span>
+                            </div>
+                            <div class="task-item">
+                                <div class="task-icon"><i class="fas fa-file-alt"></i></div>
+                                <div class="task-info">
+                                    <div class="task-title">Practical Research 2 Outline</div>
+                                    <div class="task-due">Due: July 7 · Subject: Practical Research 2</div>
+                                </div>
+                                <span class="task-status pending">Open</span>
+                            </div>
+                            <div class="task-item">
+                                <div class="task-icon"><i class="fas fa-flask"></i></div>
+                                <div class="task-info">
+                                    <div class="task-title">General Biology Lab Report</div>
+                                    <div class="task-due">Due: July 10 · Subject: General Biology</div>
+                                </div>
+                                <span class="task-status pending">Open</span>
+                            </div>
+                            <div class="task-item">
+                                <div class="task-icon"><i class="fas fa-globe-asia"></i></div>
+                                <div class="task-info">
+                                    <div class="task-title">UCSP Reflection Paper</div>
+                                    <div class="task-due">Due: July 12 · Subject: UCSP</div>
+                                </div>
+                                <span class="task-status pending">Open</span>
+                            </div>
+                            <div class="task-item">
+                                <div class="task-icon"><i class="fas fa-heart"></i></div>
+                                <div class="task-info">
+                                    <div class="task-title">Personal Development Journal</div>
+                                    <div class="task-due">Due: July 15 · Subject: Personal Development</div>
+                                </div>
+                                <span class="task-status pending">Open</span>
+                            </div>
+                        </div>
+                        ${currentRole === 'Teacher' ? `
+                            <div style="margin-top:16px;">
+                                <button class="btn-primary" style="padding:12px 32px;"><i class="fas fa-plus"></i> Create Assignment</button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+                backLabel.textContent = 'Back';
+            }
+
+            function goBack() {
+                if (currentView === 'home') return;
+                goHome();
+                closeSidebar();
+            }
+
+            // === LOGIN / LOGOUT ===
+            function login() {
+                loginPage.style.display = 'none';
+                appContainer.style.display = 'flex';
+                goHome();
+            }
+
+            function logout() {
+                loginPage.style.display = 'flex';
+                appContainer.style.display = 'none';
+                settingsOverlay.classList.remove('open');
+                closeSidebar();
+            }
+
+            // === EVENT BINDING ===
+            loginBtn.addEventListener('click', login);
+            logoutBtn.addEventListener('click', logout);
+            logoutFromSettings.addEventListener('click', logout);
+
+            roleStudentBtn.addEventListener('click', () => setRole('Student'));
+            roleTeacherBtn.addEventListener('click', () => setRole('Teacher'));
+
+            settingsGear.addEventListener('click', (e) => {
+                e.stopPropagation();
+                settingsOverlay.classList.toggle('open');
+                closeSidebar();
+            });
+            closeSettings.addEventListener('click', () => settingsOverlay.classList.remove('open'));
+            settingsMenuItem.addEventListener('click', () => {
+                settingsOverlay.classList.toggle('open');
+                closeSidebar();
+            });
+
+            backButton.addEventListener('click', goBack);
+            homeMenu.addEventListener('click', goHome);
+            classroomMenu.addEventListener('click', () => {
+                if (currentView === 'home') showClassroom('STEM 12');
+                else showClassroom('STEM 12');
+                closeSidebar();
+            });
+            remindersMenu.addEventListener('click', () => {
+                showReminders();
+                closeSidebar();
+            });
+            assignmentsMenu.addEventListener('click', () => {
+                showAssignments();
+                closeSidebar();
+            });
+
+            document.getElementById('changePasswordBtn')?.addEventListener('click', () => {
+                alert('🔐 Change Password feature (Backend required)');
+            });
+
+            document.addEventListener('click', function(e) {
+                if (settingsOverlay.classList.contains('open')) {
+                    if (!settingsOverlay.contains(e.target) &&
+                        e.target !== settingsGear &&
+                        !settingsGear.contains(e.target) &&
+                        e.target !== settingsMenuItem) {
+                        settingsOverlay.classList.remove('open');
+                    }
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeSidebar();
+                    settingsOverlay.classList.remove('open');
+                }
+            });
+
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 768) {
+                    closeSidebar();
+                }
+            });
+
+            setRole('Student');
+
+        })();
+    </script>
+
+</body>
+</html>
